@@ -1,1 +1,13 @@
 .DS_Store
+*.tex
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Downloaded inputs, prepared data and generated results
+data/raw/
+data/processed/
+outputs/
