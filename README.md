@@ -2,7 +2,7 @@
 
 Home bias, empty stadiums and VAR in the Premier League. A group project for **Data in the Wild: Wrangling and Visualising Data**, MSc Data Science, IT University of Copenhagen (autumn 2026). Group: **pinkgiraffes**.
 
-We study home/away differences in fouls and cards, how those differences change around VAR and the no-fans season, and whether fan rowdiness is associated with changes in discipline. The main bias metric is **away cards per foul minus home cards per foul**, using yellow plus red cards. A positive gap means the away side receives more cards per foul. These observational comparisons describe associations, not causal referee bias.
+We study home/away differences in fouls and cards, how those differences change around VAR and the no-fans season, and whether fan rowdiness is associated with changes in discipline.
 
 ## Quick start
 
@@ -133,7 +133,3 @@ The refreshed cache goes to `data/raw/stadiums.csv` and takes precedence over th
 Checks cover cleaning, annotation medians, period assignment, the ratio-of-totals metric, season adjustment, league-relative changes, Holm adjustment, independent seeded resampling, and distance calculations. `python -m pinkgiraffes run --include-travel` additionally checks that all five notebooks execute from fresh kernels on the real prepared data.
 
 The former author-named notebooks were consolidated by subject: common EDA into 01, referee/club profiles into 02, `zeree.ipynb` period tests into 03, `jspe.ipynb` rowdiness models into 04, and the distinct distance work from `data_wild_project.ipynb` into 05. `chhoe.ipynb` contributed shared EDA and profile work. Repeated downloads, feature reconstruction, plotting helpers, empty cells and embedded output copies were removed. The approximate draft date-based crowd split was superseded by the documented period design. Earlier versions remain in Git history.
-
-## Contributors and AI usage
-
-The annotation workbook identifies the five group contributors as **chfl, faho, chhoe, jspe and zere**. Parts of the original report text and code were created with help from Claude (Anthropic) and reviewed by the group. Codex assisted with the repository restructuring, shared code and reproduction checks.
