@@ -57,6 +57,8 @@ def main():
     prep.add_argument("--match-csv", help="Use an existing England CSV instead of downloading")
     run = commands.add_parser("run", help="Execute the analysis notebooks using prepared data")
     run.add_argument("--include-travel", action="store_true", help="Also execute the optional Wikidata analysis")
+    run.add_argument("--export-report-figures", action="store_true",
+                     help="Copy the nine generated report plots into figures/, backing up replaced files")
     commands.add_parser("fetch-stadiums", help="Refresh the optional Wikidata snapshot in data/raw/")
     args = parser.parse_args()
     if args.command == "prepare":
@@ -69,6 +71,12 @@ def main():
     else:
         run_notebooks(args.include_travel)
         print("Results saved in outputs/")
+        if args.export_report_figures:
+            from .plotting import export_report_figures
+            backup = export_report_figures()
+            print("Exported the nine report plots (PNG and PDF) to figures/")
+            if backup is not None:
+                print(f"Previous plot files backed up in {backup}")
 
 
 if __name__ == "__main__":

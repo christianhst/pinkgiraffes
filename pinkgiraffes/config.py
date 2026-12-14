@@ -18,6 +18,13 @@ NO_FANS = "2020/21"
 SEED = 42
 N_BOOT = 2000
 N_PERM = 2000
+# Generated plots referenced by the report. The data-source flowchart is static.
+REPORT_FIGURES = (
+    "home_win_rate", "RefereeDecisions", "card_foul_stats",
+    "referees_embeddings", "clubs_embedding",
+    "result_figures/upd_yellowcards", "result_figures/upd_redcards",
+    "result_figures/upd_combinedcards", "result_figures/upd_combinedscoreoutput",
+)
 TEAM_NAMES = {"Ipswich Town": "Ipswich", "Brighton & Hove Albion": "Brighton"}
 PERIOD_NAMES = {
     "A": "Pre-VAR", "B": "VAR, fans", "C": "VAR, no fans",

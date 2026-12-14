@@ -64,10 +64,35 @@ Generated directories are ignored by Git:
 | `data/processed/` | Shared `matches.csv` and an input manifest with SHA-256 hashes |
 | `outputs/notebooks/` | Executed copies, including saved output if a notebook fails |
 | `outputs/figures/` | PDF and PNG exports with descriptive names |
+| `outputs/figure_backups/` | Timestamped copies of report plots replaced by an explicit export |
 | `outputs/tables/` | Estimates, confidence limits, model results and plotting data as CSV |
 | `outputs/run_manifest.json` | Python and principal package versions, seed and travel setting |
 
 Each notebook loads the prepared match table and runs independently. Open the source notebooks in VS Code or another Jupyter client, select the `.venv` interpreter, and run all cells. Kernels may start in the repository root or `notebooks/`. Preparation is the only required prior step; notebook 04 does not depend on executing PCA or the period tests. Source notebooks have cleared outputs for readable diffs.
+
+## Report figures
+
+The notebooks generate the report's nine analysis plots under `outputs/figures/`, using the report filenames and subdirectories. To run the analysis and copy these plots into the report's `figures/` folder:
+
+```powershell
+.\.venv\Scripts\python.exe -m pinkgiraffes run --export-report-figures
+```
+
+Existing plots are backed up under `outputs/figure_backups/` before replacement. The export copies only the nine plots listed below, in PNG and PDF format. The data-source flowchart is a static image and is left untouched.
+
+| Report file under `figures/` | Notebook |
+|---|---|
+| `home_win_rate.png` | 01 |
+| `RefereeDecisions.png` | 04 |
+| `card_foul_stats.png` | 03 |
+| `referees_embeddings.png` | 02 |
+| `clubs_embedding.png` | 02 |
+| `result_figures/upd_yellowcards.png` | 04 |
+| `result_figures/upd_redcards.png` | 04 |
+| `result_figures/upd_combinedcards.png` | 04 |
+| `result_figures/upd_combinedscoreoutput.png` | 04 |
+
+Referee PCA and t-SNE appear side by side, with names shown only for referees among the 12 farthest from the centre in both embeddings. Club PCA is a separate figure with the 15 most distant clubs labelled. Rowdiness plots retain all data points and regression lines while grouping overlapping team labels; numbers in parentheses count labels in each group. The selected referee names are also saved in `outputs/tables/referee_embedding_labels.csv`.
 
 ## Data and preparation
 
@@ -130,4 +155,4 @@ The refreshed cache goes to `data/raw/stadiums.csv` and takes precedence over th
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Checks cover cleaning, annotation medians, period assignment, the ratio-of-totals metric, season adjustment, league-relative changes, Holm adjustment, independent seeded resampling, and distance calculations. `python -m pinkgiraffes run --include-travel` additionally checks that all five notebooks execute from fresh kernels on the real prepared data.
+Checks cover cleaning, annotation medians, period assignment, the ratio-of-totals metric, season adjustment, league-relative changes, Holm adjustment, independent seeded resampling, distance calculations, figure label rules and report exports. `python -m pinkgiraffes run --include-travel` additionally checks that all five notebooks execute from fresh kernels on the real prepared data.
